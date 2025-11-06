@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details</title>
+  <link rel="icon" type="image/png" href="./images/product-fevicon.jpg">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 40px;
+      background-color: #f9f9f9;
+    }
+
+    .product-container {
+      display: flex;
+      align-items: flex-start;
+      gap: 40px;
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .product-container img {
+      width: 350px;
+      height: 350px;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    .product-info h1 {
+      font-size: 2rem;
+      color: #222;
+      margin-bottom: 10px;
+    }
+
+    .product-info p.price {
+      font-size: 1.3rem;
+      color: #27ae60;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .description {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 25px;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #1e8449;
+    }
+
+    .reviews {
+      margin-top: 40px;
+      max-width: 1000px;
+      margin-inline: auto;
+    }
+
+    .reviews h2 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
+    .review {
+      background: #f1f1f1;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .review strong {
+      color: #222;
+    }
+
+    .review p {
+      margin: 5px 0;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: #22c55e;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+    z-index: 1000;
+    }
+
+    .back-btn:hover {
+    background-color: #16a34a;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="product-container">
+    <img id="product-img" src="" alt="Product" />
+    <div class="product-info">
+      <h1 id="product-name"></h1>
+      <p class="price" id="product-price"></p>
+      <p class="description" id="product-desc"></p>
+      <button class="btn" id="addToCartBtn">Add to Cart</button>
+      <br>
+      <a href="index.html" class="back-btn">← Back to Products</a>
+    </div>
+  </div>
+
+  <div class="reviews" id="reviews">
+    <h2>Customer Reviews</h2>
+  </div>
+
+  <script>
+    const products = {
+      apple: {
+        name: "Apple",
+        price: "$5.99",
+        img: "./images/apples.jpg",
+        desc: "Fresh, juicy apples directly from the farm. Perfect for snacks, juices, and desserts!",
+        reviews: [
+          { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Super fresh and sweet apples!" },
+          { rating: "⭐️⭐️⭐️⭐️", text: "Good quality and taste." }
+        ]
+      },
+      onion: {
+        name: "Onion",
+        price: "$3.49",
+        img: "./images/onion.webp",
+        desc: "Freshly harvested onions with rich flavor and crisp texture.",
+        reviews: [
+          { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Very fresh and affordable." },
+          { rating: "⭐️⭐️⭐️⭐️", text: "Nice size and clean." }
+        ]
+      },
+      watermelon: {
+        name: "Watermelon",
+        price: "$7.99",
+        img: "./images/watermelon.jpg",
+        desc: "Juicy and sweet watermelon for refreshing summer days.",
+        reviews: [
+          { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Perfectly ripe and delicious!" },
+          { rating: "⭐️⭐️⭐️⭐️", text: "Good quality, sweet taste." }
+        ]
+      },
+      mango: {
+        name: "Mango",
+        price: "$6.49",
+        img: "./images/mango.webp",
+        desc: "Tasty, juicy mangoes that bring tropical delight to your day.",
+        reviews: [
+          { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Best mangoes ever!" },
+          { rating: "⭐️⭐️⭐️⭐️", text: "Really sweet and soft." }
+        ]
+      },
+      tomato: {
+        name: "Tomato",
+        price: "$2.99",
+        img: "./images/tomato.jpg",
+        desc: "Fresh, ripe tomatoes perfect for cooking and salads.",
+        reviews: [
+          { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Very fresh and tasty!" },
+          { rating: "⭐️⭐️⭐️⭐️", text: "Great color and freshness." }
+        ]
+      },
+      banana: {
+        name: "Banana",
+        price: "$3.25",
+        img: "./images/banana.webp",
+        desc: "Sweet and soft bananas perfect for snacks and smoothies.",
+        reviews: [
+          { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Very good quality!" },
+          { rating: "⭐️⭐️⭐️⭐️", text: "Sweet and fresh." }
+        ]
+      },
+      chicken: {
+        name: "Chicken",
+        price: "$8.99",
+        img: "./images/chicken.jpg",
+        desc: "Fresh farm chicken with high protein and excellent taste.",
+        reviews: [
+          { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Super tender and fresh!" },
+          { rating: "⭐️⭐️⭐️⭐️", text: "Nice cut and clean." }
+        ]
+      },
+      milk: {
+        name: "Milk",
+        price: "$2.49",
+        img: "./images/milk.jpg",
+        desc: "Pure and fresh milk full of calcium and nutrients.",
+        reviews: [
+          { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Very creamy and fresh!" },
+          { rating: "⭐️⭐️⭐️⭐️", text: "Loved the taste!" }
+        ]
+      },
+      egg: {
+        name: "Eggs",
+        price: "$4.25",
+        img: "./images/eggs.webp",
+        desc: "Farm-fresh eggs rich in protein and nutrients.",
+        reviews: [
+          { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Always fresh!" },
+          { rating: "⭐️⭐️⭐️⭐️", text: "Good quality eggs." }
+        ]
+      },
+      meat: {
+        name: "Meat",
+        price: "$11.99",
+        img: "./images/meat.jpeg",
+        desc: "Tender, high-quality meat sourced from trusted farms.",
+        reviews: [
+          { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Super fresh and juicy!" },
+          { rating: "⭐️⭐️⭐️⭐️", text: "Tastes great when cooked." }
+        ]
+      },
+      curd: {
+  name: "Curd",
+  price: "$2.99",
+  img: "./images/curd.webp",
+  desc: "Fresh, thick, and creamy curd made from pure milk. Perfect for cooling meals, smoothies, or a probiotic boost.",
+  reviews: [
+    { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Super fresh and creamy!" },
+    { rating: "⭐️⭐️⭐️⭐️", text: "Good texture and taste." }
+  ]
+},
+
+carrot: {
+  name: "Carrot",
+  price: "$1.99",
+  img: "./images/carrot.webp",
+  desc: "Crunchy and sweet carrots packed with natural vitamins. Great for snacking, salads, and juices.",
+  reviews: [
+    { rating: "⭐️⭐️⭐️⭐️", text: "Very fresh and crunchy!" },
+    { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Perfect for juicing!" }
+  ]
+},
+
+orange: {
+  name: "Orange",
+  price: "$3.49",
+  img: "./images/orange.jpg",
+  desc: "Juicy and refreshing oranges rich in vitamin C. Ideal for fresh juice, desserts, or a healthy snack.",
+  reviews: [
+    { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Super juicy and sweet!" },
+    { rating: "⭐️⭐️⭐️⭐️", text: "Nice and tangy flavor." }
+  ]
+},
+
+beetroot: {
+  name: "Beetroot",
+  price: "$2.29",
+  img: "./images/beetroot.jpg",
+  desc: "Naturally sweet and earthy beetroots loaded with nutrients. Perfect for salads, juices, or roasting.",
+  reviews: [
+    { rating: "⭐️⭐️⭐️⭐️", text: "Fresh and earthy taste." },
+    { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Great quality and color!" }
+  ]
+},
+
+grapes: {
+  name: "Grapes",
+  price: "$2.79",
+  img: "./images/grapes.jpg",
+  desc: "Fresh, plump, and sweet grapes — a perfect anytime snack and a great source of antioxidants.",
+  reviews: [
+    { rating: "⭐️⭐️⭐️⭐️⭐️", text: "So sweet and juicy!" },
+    { rating: "⭐️⭐️⭐️⭐️", text: "Loved the freshness." }
+  ]
+},
+
+cabbage: {
+  name: "Cabbage",
+  price: "$1.99",
+  img: "./images/cabbage.jpeg",
+  desc: "Crisp and fresh cabbage leaves full of fiber and vitamins. Great for stir-fries, salads, and soups.",
+  reviews: [
+    { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Crisp and clean!" },
+    { rating: "⭐️⭐️⭐️⭐️", text: "Good for salads." }
+  ]
+},
+
+brinjal: {
+  name: "Brinjal",
+  price: "$2.19",
+  img: "./images/brinjal.webp",
+  desc: "Smooth, glossy brinjals with tender flesh. Perfect for curries, fries, and traditional Indian dishes.",
+  reviews: [
+    { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Fresh and firm brinjals!" },
+    { rating: "⭐️⭐️⭐️⭐️", text: "Perfect for curry." }
+  ]
+},
+
+paneer: {
+  name: "Paneer",
+  price: "$4.49",
+  img: "./images/paneer.webp",
+  desc: "Soft and fresh paneer made from premium milk. Great for curries, tikka, and grilled dishes.",
+  reviews: [
+    { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Very soft and tasty!" },
+    { rating: "⭐️⭐️⭐️⭐️", text: "Good quality paneer." }
+  ]
+},
+
+chilli: {
+  name: "Chilli",
+  price: "$1.49",
+  img: "./images/chilli.webp",
+  desc: "Fresh green chillies with bold spice and flavor. Adds the perfect kick to your favorite dishes.",
+  reviews: [
+    { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Spicy and flavorful!" },
+    { rating: "⭐️⭐️⭐️⭐️", text: "Very fresh chillies." }
+  ]
+},
+
+ghee: {
+  name: "Ghee",
+  price: "$5.99",
+  img: "./images/ghee.webp",
+  desc: "Pure, golden ghee with a rich aroma and taste. Ideal for cooking, frying, and traditional recipes.",
+  reviews: [
+    { rating: "⭐️⭐️⭐️⭐️⭐️", text: "Rich aroma and smooth texture!" },
+    { rating: "⭐️⭐️⭐️⭐️", text: "Perfect for cooking." }
+  ]
+}
+
+
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const productKey = params.get("name");
+
+    if (productKey && products[productKey]) {
+      const product = products[productKey];
+      document.getElementById("product-name").textContent = product.name;
+      document.getElementById("product-price").textContent = product.price;
+      document.getElementById("product-img").src = product.img;
+      document.getElementById("product-desc").textContent = product.desc;
+
+      const reviewsDiv = document.getElementById("reviews");
+      product.reviews.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "review";
+        div.innerHTML = `<strong>${r.rating}</strong><p>${r.text}</p>`;
+        reviewsDiv.appendChild(div);
+      });
+
+      // Add to Cart button event
+      document.getElementById("addToCartBtn").addEventListener("click", () => {
+        alert(`${product.name} added to cart!`);
+      });
+    } else {
+      document.body.innerHTML = "<h2 style='text-align:center;color:#555;'>Product not found</h2>";
+    }
+  </script>
+</body>
+</html>

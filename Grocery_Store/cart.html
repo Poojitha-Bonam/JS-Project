@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart - Grocery</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #fffaf4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cart-container {
+      max-width: 900px;
+      margin: 100px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ff6600;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .cart-item-details {
+      flex: 1;
+      margin-left: 20px;
+    }
+
+    .cart-item-details h3 {
+      margin: 0;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .cart-item-details p {
+      color: #777;
+      margin: 5px 0;
+    }
+
+    .quantity-input {
+      width: 50px;
+      padding: 5px;
+      text-align: center;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .remove-btn {
+      background: #ff4d4d;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .cart-total {
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      margin-top: 15px;
+    }
+
+    .checkout-btn {
+      display: block;
+      margin: 20px auto 0;
+      background: #ff6600;
+      color: #fff;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background: #e65c00;
+    }
+
+    .empty {
+      text-align: center;
+      color: #999;
+      font-size: 18px;
+      margin-top: 30px;
+    }
+
+    #cart-btn {
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background-color: orange;
+      color: #fff;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 12px;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .back-products-btn {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      text-decoration: none;
+      color: #ff6600;
+      font-weight: bold;
+      background: #fff;
+      padding: 8px 15px;
+      border-radius: 20px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .back-products-btn:hover {
+      background: #ff6600;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html#products" class="back-products-btn">← Back to Products</a>
+
+  <div class="cart-container">
+    <h2>Your Shopping Cart</h2>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal"></div>
+    <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+
+  <script>
+    const cartItemsContainer = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function renderCart() {
+      cartItemsContainer.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p class="empty">Your cart is empty 🛒</p>';
+        cartTotal.textContent = '';
+        checkoutBtn.style.display = 'none';
+        updateCartCount();
+        return;
+      }
+
+      checkoutBtn.style.display = 'block';
+
+      cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+
+        const div = document.createElement('div');
+        div.classList.add('cart-item');
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <div class="cart-item-details">
+            <h3>${item.name}</h3>
+            <p>$${item.price.toFixed(2)}</p>
+          </div>
+          <input type="number" min="1" value="${item.quantity}" class="quantity-input" data-index="${index}">
+          <button class="remove-btn" data-index="${index}">Remove</button>
+        `;
+        cartItemsContainer.appendChild(div);
+      });
+
+      cartTotal.textContent = 'Total: $' + total.toFixed(2);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    cartItemsContainer.addEventListener('click', (e) => {
+      if (e.target.classList.contains('remove-btn')) {
+        const index = e.target.dataset.index;
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+      }
+    });
+
+    cartItemsContainer.addEventListener('input', (e) => {
+      if (e.target.classList.contains('quantity-input')) {
+        const index = e.target.dataset.index;
+        cart[index].quantity = parseInt(e.target.value);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+      }
+    });
+
+    function updateCartCount() {
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const cartIcon = document.querySelector('#cart-btn');
+      if (!cartIcon) return;
+
+      let badge = cartIcon.querySelector('.cart-count');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.classList.add('cart-count');
+        cartIcon.appendChild(badge);
+      }
+
+      badge.textContent = count;
+      badge.style.display = count > 0 ? 'block' : 'none';
+    }
+
+    //  Only redirect if logged in
+    checkoutBtn.addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      const loggedIn = localStorage.getItem("isLoggedIn");
+      if (loggedIn === "true") {
+        window.location.href = "checkout.html";
+      } else {
+        alert("Please login first before proceeding to checkout!");
+        // stays on same cart page
+      }
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>

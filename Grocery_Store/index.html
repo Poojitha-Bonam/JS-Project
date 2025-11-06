@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery – Fresh and Organic Online Store</title>
+    <link rel="icon" type="image/png" href="./images/fevicon.png">
+
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-shopping-basket"></i>
+        <h2>Grocery</h2>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#review">Review</a></li>
+      </ul>
+
+      <div class="icons">
+        <div class="fas fa-bars" id="menu-btn"></div>
+        <div class="fas fa-search" id="search-btn"></div>
+          <div class="cart-icon" onclick="window.location.href='./cart.html'">
+            <i class="fas fa-shopping-cart" id="cart-btn"></i>
+            <span id="cart-count"></span>
+          </div>
+          
+        <a href="login.html" id="authLink">
+          <div class="fas fa-user" id="authIcon"></div>
+        </a>
+
+      </div>
+
+      <form action="" class="search-form">
+        <input type="search" id="search-box" placeholder="search products here..." autofocus>
+        <label for="search-box" class="fas fa-search"></label>
+      </form>
+    </nav>
+  </header>
+
+<section class="banner" id="home">
+  <div class="banner-content">
+    <h1>Fresh and <span>Organic</span> Products For You</h1>
+    <p>We bring you fresh and organic products, carefully grown and handpicked to ensure the best quality for your healthy lifestyle.</p>
+    <a href="#products" class="btn">Shop Now</a>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <h2 class="section-title">
+    Our <span>Features</span>
+  </h2>
+
+  <div class="feature-container">
+    <div class="feature-box">
+      <img src="./images/feature-img-1.jpg" alt="Fresh and Organic" />
+      <h3>Fresh And Organic</h3>
+      <p>We provide you with fresh, organic, and chemical-free products for a healthy lifestyle.</p>
+      <a href="feature-1.html" class="read-more btn">Read More</a>
+    </div>
+
+    <div class="feature-box">
+      <img src="./images/feature-img-2.jpeg" alt="Free Delivery" />
+      <h3>Free Delivery</h3>
+      <p>Enjoy free delivery on all your orders with fast and safe service at your doorstep.</p>
+      <a href="feature-2.html" class="read-more btn">Read More</a>
+    </div>
+
+    <div class="feature-box">
+      <img src="./images/feature-img-3.webp" alt="Easy Payments" />
+      <h3>Easy Payments</h3>
+      <p>Pay easily and securely with multiple payment options to make your shopping hassle-free.</p>
+      <a href="feature-3.html" class="read-more btn">Read More</a>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+  <h1 class="heading">Our <span>Products</span></h1>
+
+
+  <div class="product-container" id="productContainer">
+
+    <div class="product-box" data-name="apple fruits">
+      <a href="product-details.html?name=apple" >
+      <img src="./images/apples.jpg" alt="Fresh Apples">
+      <h3>Apples</h3>
+      <p>$5.99</p>
+      <div class="stars">★★★★★</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="onion vegetables">
+      <a href="product-details.html?name=onion">
+        <img src="./images/onion.webp" alt="Fresh Onion">
+        <h3>Onion</h3>
+        <p>$3.49</p>
+        <div class="stars">★★★★★</div>
+        <button class="btn">Add To Cart</button>
+      </a>
+
+    </div>
+
+    <div class="product-box" data-name="Watermelon fruits">
+      <a href="product-details.html?name=watermelon">
+      <img src="./images/watermelon.jpg" alt="Fresh Watermelon">
+      <h3>Watermelon</h3>
+      <p>$7.99</p>
+      <div class="stars">★★★★★</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="mango fruits">
+      <a href="product-details.html?name=mango">
+      <img src="./images/mango.webp" alt="Fresh mangoes">
+      <h3>Mango</h3>
+      <p>$6.49</p>
+      <div class="stars">★★★★★</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="tomato vegetable">
+      <a href="product-details.html?name=tomato">
+      <img src="./images/tomato.jpg" alt="Fresh Tomatoes">
+      <h3>Tomato</h3>
+      <p>$2.99</p>
+      <div class="stars">★★★★★</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="banana fruits">
+      <a href="product-details.html?name=banana">
+      <img src="./images/banana.webp" alt="Fresh banana">
+      <h3>Banana</h3>
+      <p>$3.25</p>
+      <div class="stars">★★★★☆</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="chicken nonveg">
+      <a href="product-details.html?name=chicken">
+      <img src="./images/chicken.jpg" alt="Fresh Chicken">
+      <h3>Chicken</h3>
+      <p>$8.99</p>
+      <div class="stars">★★★★★</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="milk dairy">
+      <a href="product-details.html?name=milk">
+      <img src="./images/milk.jpg" alt="Fresh milk">
+      <h3>Milk</h3>
+      <p>$2.49</p>
+      <div class="stars">★★★★★</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="egg nonveg">
+      <a href="product-details.html?name=egg">
+      <img src="./images/eggs.webp" alt="Fresh eggs">
+      <h3>Eggs</h3>
+      <p>$4.25</p>
+      <div class="stars">★★★★☆</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="meat nonveg">
+      <a href="product-details.html?name=meat">
+      <img src="./images/meat.jpeg" alt="Fresh meat">
+      <h3>Meat</h3>
+      <p>$11.99</p>
+      <div class="stars">★★★★☆</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="curd dairy">
+      <a href="product-details.html?name=curd">
+      <img src="./images/curd.webp" alt="Fresh curd">
+      <h3>Curd</h3>
+      <p>$2.99</p>
+      <div class="stars">★★★★★</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="carrot vegetables">
+      <a href="product-details.html?name=carrot">
+      <img src="./images/carrot.webp" alt="Fresh carrot">
+      <h3>Carrot</h3>
+      <p>$1.99</p>
+      <div class="stars">★★★★★</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="orange fruits">
+      <a href="product-details.html?name=orange">
+      <img src="./images/orange.jpg" alt="Fresh orange">
+      <h3>Orange</h3>
+      <p>$3.49</p>
+      <div class="stars">★★★★☆</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="beetroot vegetables">
+      <a href="product-details.html?name=beetroot">
+      <img src="./images/beetroot.jpg" alt="Fresh beetroot">
+      <h3>Beetroot</h3>
+      <p>$2.29</p>
+      <div class="stars">★★★★★</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="grapes fruits">
+      <a href="product-details.html?name=grapes">
+      <img src="./images/grapes.jpg" alt="Fresh grapes">
+      <h3>Grapes</h3>
+      <p>$2.79</p>
+      <div class="stars">★★★★☆</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="cabbage vegetables">
+      <a href="product-details.html?name=cabbage">
+      <img src="./images/cabbage.jpeg" alt="Fresh cabbage">
+      <h3>Cabbage</h3>
+      <p>$1.99</p>
+      <div class="stars">★★★★★</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="brinjal vegetables">
+      <a href="product-details.html?name=brinjal">
+      <img src="./images/brinjal.webp" alt="Fresh brinjal">
+      <h3>Brinjal</h3>
+      <p>$2.19</p>
+      <div class="stars">★★★★☆</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="paneer dairy">
+      <a href="product-details.html?name=paneer">
+      <img src="./images/paneer.webp" alt="Fresh paneer">
+      <h3>Paneer</h3>
+      <p>$4.49</p>
+      <div class="stars">★★★★★</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="chilli vegetables">
+      <a href="product-details.html?name=chilli">
+      <img src="./images/chilli.webp" alt="Fresh chilli">
+      <h3>Chilli</h3>
+      <p>$1.49</p>
+      <div class="stars">★★★★★</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+
+    <div class="product-box" data-name="ghee dairy">
+      <a href="product-details.html?name=ghee">
+      <img src="./images/ghee.webp" alt="Fresh Ghee">
+      <h3>Ghee</h3>
+      <p>$5.99</p>
+      <div class="stars">★★★★☆</div>
+      <button class="btn">Add To Cart</button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories" id="categories">
+  <h1 class="heading">Our <span>Categories</span></h1>
+
+  <div class="box-container">
+    <div class="box">
+      <img src="./images/cat-1.jpg" alt="Fruits">
+      <h3>Fruits</h3>
+      <p>Fresh and juicy fruits handpicked from farms.</p>
+      <a href="#products" class="fruits btn">Shop Now</a>
+    </div>
+
+    <div class="box">
+      <img src="./images/cat-2.jpg" alt="Vegetables">
+      <h3>Vegetables</h3>
+      <p>Organic and healthy vegetables for your kitchen.</p>
+      <a href="#products" class="veg btn">Shop Now</a>
+    </div>
+
+    <div class="box">
+      <img src="./images/cat-3.webp" alt="Dairy">
+      <h3>Dairy Products</h3>
+      <p>Pure and fresh dairy items straight from local farms.</p>
+      <a href="#products" class="dairy btn">Shop Now</a>
+    </div>
+
+    <div class="box">
+      <img src="./images/cat-4.webp" alt="Non Veg">
+      <h3>Non-Veg</h3>
+      <p>High-quality fresh meat and poultry items.</p>
+      <a href="#products" class="nonveg btn">Shop Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews Section -->
+<section class="reviews" id="review">
+  <h1 class="heading">Customer <span>Reviews</span></h1>
+
+  <div class="reviews-container">
+    <div class="review-box">
+      <img src="./images/pic-1.jpeg" alt="Customer 1" />
+      <h3>Ravi Kumar</h3>
+      <div class="stars">⭐️⭐️⭐️⭐️⭐️</div>
+      <p>"Fresh fruits and vegetables! Delivery was super fast and packaging was neat. Highly recommend!"</p>
+    </div>
+
+    <div class="review-box">
+      <img src="./images/pic-2.jpg" alt="Customer 2" />
+      <h3>Priya Sharma</h3>
+      <div class="stars">⭐️⭐️⭐️⭐️</div>
+      <p>"Good quality dairy products. The milk and paneer were really fresh. Will order again!"</p>
+    </div>
+
+    <div class="review-box">
+      <img src="./images/pic-3.jpg" alt="Customer 3" />
+      <h3>Arjun Mehta</h3>
+      <div class="stars">⭐️⭐️⭐️⭐️⭐️</div>
+      <p>"Amazing service and wide variety of groceries. Loved the fruits section!"</p>
+    </div>
+
+        <div class="review-box">
+      <img src="./images/pic-4.jpg" alt="Customer 4" />
+      <h3>Neha Verma</h3>
+      <div class="stars">⭐️⭐️⭐️⭐️⭐️</div>
+      <p>“Great quality groceries! Everything was fresh, well-packed, and delivered right on time.”</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer Section -->
+<section class="footer">
+  <div class="box-container">
+
+    <div class="box">
+      <h3>Grocory <i class="fas fa-shopping-basket"></i></h3>
+      <p>Your trusted online grocery store — delivering fresh fruits, vegetables, dairy, and more right to your doorstep.</p>
+      <div class="share">
+        <a href="#" class="fab fa-facebook-f"></a>
+        <a href="#" class="fab fa-twitter"></a>
+        <a href="#" class="fab fa-instagram"></a>
+        <a href="#" class="fab fa-linkedin"></a>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>Contact Info</h3>
+      <a href="#"><i class="fas fa-phone"></i> +91 9876543210</a>
+      <a href="#"><i class="fas fa-phone"></i> +91 9080706050</a>
+      <a href="#"><i class="fas fa-envelope"></i> grocory@gmail.com</a>
+      <a href="#"><i class="fas fa-map-marker-alt"></i> Hyderabad, India - 500072</a>
+    </div>
+
+    <div class="box">
+      <h3>Quick Links</h3>
+      <a href="#home"><i class="fas fa-arrow-right"></i> Home</a>
+      <a href="#features"><i class="fas fa-arrow-right"></i> Features</a>
+      <a href="#products"><i class="fas fa-arrow-right"></i> Products</a>
+      <a href="#categories"><i class="fas fa-arrow-right"></i> Categories</a>
+      <a href="#review"><i class="fas fa-arrow-right"></i> Reviews</a>
+    </div>
+
+    <div class="box">
+      <h3>Newsletter</h3>
+      <p>Subscribe for latest updates</p>
+      <form action="">
+        <input type="email" placeholder="your email" class="email">
+        <button type="submit" class="subscribe-btn">Subscribe</button>
+      </form>
+      <img src="./images/payment.jpg" class="payment-img" alt="">
+    </div>
+  </div>
+
+  <div class="credit">
+    Created By <span>Poojitha Bonam</span> | All Rights Reserved
+  </div>
+</section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+  const authLink = document.getElementById("authLink");
+  const authIcon = document.getElementById("authIcon");
+
+  //  If the user is logged in
+  if (isLoggedIn === "true") {
+    authIcon.classList.remove("fa-user");
+    authIcon.classList.add("fa-sign-out-alt");
+    authLink.setAttribute("href", "#"); // disable redirect
+  }
+
+  //  Handle click for login or logout
+  authLink.addEventListener("click", (e) => {
+    if (isLoggedIn === "true") {
+      e.preventDefault();
+      const confirmLogout = confirm("Are you sure you want to logout?");
+      if (confirmLogout) {
+        localStorage.removeItem("isLoggedIn");
+        alert("You have been logged out successfully!");
+        window.location.href = "login.html";
+      } 
+      // if user clicks Cancel → do nothing
+    } else {
+      // if not logged in → go to login page
+      window.location.href = "login.html";
+    }
+  });
+});
+
+// Adding menu button script below
+const menuBtn = document.getElementById("menu-btn");
+const navLinks = document.querySelector(".nav-links");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+</script>
+
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
